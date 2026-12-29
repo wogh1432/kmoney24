@@ -28,7 +28,7 @@
       </div>
       <div class="card-go">
         <a class="ts-button" href="${b.go.url}" target="_blank" rel="noopener"><span>${esc(b.go.label)} ${arrow}</span></a>
-        ${b.more ? `<a class="more" href="${b.more}">내가 대상인지 확인</a>` : ''}
+        ${b.more ? `<a class="more" href="${b.more}">${b.moreLabel || '내가 대상인지 확인'}</a>` : ''}
       </div>
     </li>`;
 

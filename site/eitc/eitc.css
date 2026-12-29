@@ -1,0 +1,19 @@
+.choices.stack { display: grid; justify-items: start; }
+select#biz { font: inherit; font-weight: 600; min-width: 15rem; max-width: 100%; padding: .7rem .9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.curve { margin: 0 0 1.25rem; }
+.curve[hidden] { display: none; }
+.curve svg { display: block; width: 100%; height: auto; overflow: visible; }
+.curve .area { fill: var(--mark); opacity: .1; }
+.curve .line { fill: none; stroke: var(--mark); stroke-width: 2.5; stroke-linejoin: round; }
+.curve .base { stroke: var(--line-strong); }
+.curve .dot { fill: var(--ink); stroke: #fff; stroke-width: 2.5; }
+.curve figcaption { display: flex; justify-content: space-between; gap: .5rem; font-size: .875rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.grid { width: 100%; }
+.grid th, .grid td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.grid thead th { font-size: .875rem; color: var(--ink-3); }
+.after { margin: 0; color: var(--ink-3); font-size: .9375rem; }
+@media (max-width: 420px) { .grid th, .grid td { font-size: .875rem; padding-inline: .2rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .curve .dot { transition: transform 220ms var(--ease-out); }
+}
