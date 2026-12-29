@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 실업급여 계산기, 나는 얼마 받을까? · K머니24</title>
+<meta name="description" content="월급과 고용보험 기간만 고르면 실업급여(구직급여) 하루 금액, 받는 기간, 총액이 바로 나옵니다. 2027년 하한액 6만 8,480원과 새 상한액 7만 568원을 반영했습니다.">
+<link rel="stylesheet" href="../fonts/pretendardvariable-dynamic-subset.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K머니24">
+<meta property="og:title" content="2027 실업급여 계산기, 나는 얼마 받을까?">
+<meta property="og:description" content="월급과 고용보험 기간만 고르면 실업급여(구직급여) 하루 금액, 받는 기간, 총액이 바로 나옵니다. 2027년 하한액 6만 8,480원과 새 상한액 7만 568원을 반영했습니다.">
+<meta property="og:url" content="https://kmoney24.com/unemployment/">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kmoney24.com/unemployment/">
+<link rel="stylesheet" href="../button.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="../" rel="home">K머니<span>24</span></a>
+  <nav aria-label="주 메뉴">
+    <a href="../#all">전체 지원금</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap check-head" aria-labelledby="t">
+    <p class="crumb"><a href="../">지원금</a> · 실직</p>
+    <h1 id="t">실업급여, 나는 얼마 받을까?</h1>
+    <dl class="facts">
+      <div><dt>하루에</dt><dd>6만 8,480원~7만 568원</dd></div>
+      <div><dt>기간</dt><dd>120일~270일</dd></div>
+    </dl>
+    <p class="status"><b>2027년 1월 1일 이후 그만둔 사람 기준입니다.</b> 상한액을 올리는 시행령이 2026년 12월 29일 국무회의를 통과했습니다. 2026년 안에 그만두면 하루 6만 6,048원~6만 8,100원입니다. 하루 8시간 일한 경우입니다.</p>
+  </section>
+
+  <section class="wrap check" aria-label="실업급여 계산">
+    <form id="f" novalidate>
+      <div class="q">
+        <label for="wage">그만두기 전 월급은 얼마인가요?</label>
+        <p class="hint">세금 떼기 전, 마지막 3개월 평균입니다.</p>
+        <div class="money"><input id="wage" inputmode="numeric" autocomplete="off" placeholder="0"><span>만 원</span></div>
+      </div>
+
+      <fieldset class="q">
+        <legend>고용보험에 얼마나 가입했나요?</legend>
+        <p class="hint">직장을 옮겼다면 3년 안에 이어진 기간을 합칩니다. 실업급여를 이미 받은 기간은 뺍니다.</p>
+        <div class="choices">
+          <label><input type="radio" name="term" value="0"><span>1년 미만</span></label>
+          <label><input type="radio" name="term" value="1"><span>1년~3년</span></label>
+          <label><input type="radio" name="term" value="2"><span>3년~5년</span></label>
+          <label><input type="radio" name="term" value="3"><span>5년~10년</span></label>
+          <label><input type="radio" name="term" value="4"><span>10년 이상</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>그만두는 날 나이는요?</legend>
+        <div class="choices">
+          <label><input type="radio" name="age" value="u" checked><span>50세 미만</span></label>
+          <label><input type="radio" name="age" value="o"><span>50세 이상 또는 장애인</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>언제 그만두나요?</legend>
+        <p class="hint">신청한 날이 아니라 그만둔 날로 정해집니다.</p>
+        <div class="choices">
+          <label><input type="radio" name="when" value="2027" checked><span>2027년</span></label>
+          <label><input type="radio" name="when" value="2026"><span>2026년</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>왜 그만두나요?</legend>
+        <div class="choices">
+          <label><input type="radio" name="why" value="co" checked><span>권고사직, 해고, 계약 만료</span></label>
+          <label><input type="radio" name="why" value="self"><span>스스로 그만둠</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>하루에 몇 시간 일했나요?</legend>
+        <div class="choices">
+          <label><input type="radio" name="hour" value="8" checked><span>8시간 이상</span></label>
+          <label><input type="radio" name="hour" value="7"><span>7시간</span></label>
+          <label><input type="radio" name="hour" value="6"><span>6시간</span></label>
+          <label><input type="radio" name="hour" value="5"><span>5시간</span></label>
+          <label><input type="radio" name="hour" value="4"><span>4시간 이하</span></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="verdict" id="v" data-state="pending" aria-live="polite">
+      <p class="label" id="v-label">모두 받으면</p>
+      <p class="result num" id="v-result">월급을 넣어 주세요</p>
+      <p class="sum" id="v-sum">가입 기간까지 고르면 총액이 나옵니다.</p>
+      <dl class="payout" id="v-pay" hidden>
+        <div><dt>하루에</dt><dd class="num" id="v-day"></dd></div>
+        <div><dt>4주마다</dt><dd class="num" id="v-four"></dd></div>
+      </dl>
+      <ol class="terms" id="v-terms" aria-label="가입 기간별 받는 날수" hidden></ol>
+      <ul class="reasons" id="v-why"></ul>
+      <div class="next" id="v-next" hidden>
+        <a class="ts-button" href="https://www.work24.go.kr" rel="noopener" target="_blank"><span>고용24에서 신청하기</span></a>
+        <p>그만둔 다음 날부터 12개월이 지나면 남은 날이 있어도 받을 수 없습니다. 바로 신청하세요.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap detail" aria-labelledby="d1">
+    <h2 id="d1">가입 기간별 총액</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="가입 기간별 총액 표">
+    <table class="grid">
+      <thead><tr><th scope="col">고용보험</th><th scope="col">50세 미만</th><th scope="col">50세 이상, 장애인</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1년 미만</th><td>120일<small>822만~847만 원</small></td><td>120일<small>822만~847만 원</small></td></tr>
+        <tr><th scope="row">1년~3년</th><td>150일<small>1,027만~1,059만 원</small></td><td>180일<small>1,233만~1,270만 원</small></td></tr>
+        <tr><th scope="row">3년~5년</th><td>180일<small>1,233만~1,270만 원</small></td><td>210일<small>1,438만~1,482만 원</small></td></tr>
+        <tr><th scope="row">5년~10년</th><td>210일<small>1,438만~1,482만 원</small></td><td>240일<small>1,644만~1,694만 원</small></td></tr>
+        <tr><th scope="row">10년 이상</th><td>240일<small>1,644만~1,694만 원</small></td><td>270일<small>1,849만~1,905만 원</small></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div></div>
+    <p class="after">2027년에 그만두고 하루 8시간 일했을 때 금액입니다.</p>
+  </section>
+
+  <section class="wrap detail" aria-labelledby="d">
+    <h2 id="d">받는 조건</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">일한 날</th><td>그만두기 전 18개월 동안 고용보험에 든 유급일이 180일 이상. 주 5일 근무라면 보통 7~8개월</td></tr>
+        <tr><th scope="row">그만둔 이유</th><td>권고사직, 해고, 계약 만료처럼 스스로 원하지 않은 퇴사</td></tr>
+        <tr><th scope="row">스스로 나와도</th><td>임금 체불, 직장 내 괴롭힘, 왕복 3시간 이상 통근, 질병 등은 인정될 수 있음</td></tr>
+        <tr><th scope="row">하루 금액</th><td>평균임금의 60%. 하한액보다 적으면 하한액, 상한액보다 많으면 상한액</td></tr>
+        <tr><th scope="row">재취업 활동</th><td>일할 뜻과 능력이 있고, 구직 활동을 고용센터에서 인정받아야 지급</td></tr>
+      </tbody>
+    </table>
+    <div></div>
+    <div>
+      <h2 style="font-size:1.25rem;margin:0 0 .75rem">출처 · 기준일 2026년 12월 29일</h2>
+      <ol class="sources">
+        <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/722/2-3-1-9/parsed/content.view.html" rel="noopener" target="_blank">찾기쉬운 생활법령정보, 구직급여 수급기간</a></li>
+        <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/722/2-1-1-1/parsed/content.view.html" rel="noopener" target="_blank">찾기쉬운 생활법령정보, 구직급여 수급자격</a></li>
+        <li><a href="https://news.nate.com/view/20261229n15038" rel="noopener" target="_blank">네이트 뉴스, 2026년 12월 29일 국무회의 고용보험법 시행령 의결</a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>K머니24는 정부 공식 사이트가 아닙니다. 계산 결과는 참고용이며, 실제 금액은 고용센터 심사로 결정됩니다.</p>
+  <p>입력한 내용은 이 기기에서만 계산하며 어디에도 저장하거나 보내지 않습니다.</p>
+</footer>
+
+<a class="peek" id="peek" href="#v" data-state="pending" hidden>
+  <span id="peek-text">월급을 넣어 주세요</span>
+  <span class="peek-go">결과 보기</span>
+</a>
+
+<script src="calc.js"></script>
+</body>
+</html>
