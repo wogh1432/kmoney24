@@ -94,7 +94,16 @@
   let gov = null, shown = 20;
   const AGE = { young: 27, mid: 45, senior: 70 };
   const curatedNames = data.map(b => b.name.replace(/\s|\(.*\)/g, ''));
-  const flagOf = { due: ['preg'], job: ['job'], low: ['low'], rent: ['home', 'single'] };
+  // 정부24 조건 값은 "해당 없음"도 넓게 표시돼 있어 이름으로 고른다
+  const TOPIC = {
+    rent: /월세|임차료|임대료|전세|주거비|주거급여|주거안정|임대주택|이사비|중개보수|중개수수료/,
+    job: /구직|취업|면접|실업|직업훈련|내일배움|자격증|일자리/,
+    due: /임신|임산부|임부|출산|산모|산후|난임|신생아|출생/,
+    low: /저소득|차상위|수급자|기초생활|생계|긴급복지|취약계층/,
+  };
+  const AGE_TOPIC = { young: /청년/, senior: /노인|어르신|경로|고령/ };
+  const SPECIAL = /농업|농가|농지|어업|어촌|어선|수산|축산|가축|임업|귀농|귀촌|소상공인|중소기업|창업|사업자|사업주|기업|시설물|건축물|위안부|사할린|북한이탈|보훈|참전|유공자|대출|융자|대부|신용보증|자금보증|폭력|장애/;
+  const isLocal = org => /(특별시|광역시|특별자치시|도|시|군|구)$/.test(org.trim());
 
   const fitsAge = (it, age) => {
     const [lo, hi] = it.age;
@@ -102,18 +111,17 @@
     const a = AGE[age];
     return (lo == null || a >= lo) && (hi == null || a <= hi);
   };
-  const narrowAge = it => it.age[0] != null && it.age[1] != null && it.age[1] - it.age[0] <= 25;
-
   const extraPick = () => {
     if (!gov) return [];
-    const sits = [...state.sit].filter(k => flagOf[k]);
-    if (!sits.length && !state.age) return [];
+    const topics = [...state.sit].map(k => TOPIC[k]).filter(Boolean);
+    if (!topics.length && AGE_TOPIC[state.age]) topics.push(AGE_TOPIC[state.age]);
+    if (!topics.length) return [];
     return gov.items.filter(it => {
-      if (curatedNames.some(n => it.name.replace(/\s/g, '').includes(n))) return false;
+      if (SPECIAL.test(it.name + it.what)) return false;
+      if (curatedNames.some(n => it.name.replace(/\s/g, '') === n)) return false;
       if (state.age && !fitsAge(it, state.age)) return false;
-      if (sits.length) return sits.some(k => flagOf[k].some(f => it.f[f]));
-      return narrowAge(it);
-    }).sort((a, b) => (b.amt?.v ?? -1) - (a.amt?.v ?? -1) || b.views - a.views);
+      return topics.some(t => t.test(it.name));
+    }).sort((a, b) => isLocal(a.org) - isLocal(b.org) || b.views - a.views);
   };
 
   const row = it => `
@@ -134,7 +142,7 @@
     const list = extraPick();
     box.hidden = !list.length;
     if (!list.length) return;
-    $('extra-t').textContent = `그 밖에 받을 수 있는 지원 ${list.length.toLocaleString('ko-KR')}개`;
+    $('extra-t').textContent = `함께 확인해 볼 지원 ${list.length.toLocaleString('ko-KR')}개`;
     $('extra-list').innerHTML = list.slice(0, shown).map(row).join('');
     $('extra-more').hidden = list.length <= shown;
   };
