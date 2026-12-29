@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 청년월세 지원, 나도 받을 수 있을까? 자격 판정 · K머니24</title>
+<meta name="description" content="2027년 청년월세 지원 대상인지 질문 몇 개로 바로 확인하세요. 소득 기준 기준 중위소득 100%(1인 월 273만 원), 월 최대 20만 원, 최대 24개월.">
+<link rel="stylesheet" href="../fonts/pretendardvariable-dynamic-subset.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kmoney24.com/youth-rent/">
+<link rel="stylesheet" href="../button.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="../" rel="home">K머니<span>24</span></a>
+  <nav aria-label="주 메뉴">
+    <a href="../#all">전체 지원금</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap check-head" aria-labelledby="t">
+    <p class="crumb"><a href="../">지원금</a> · 청년 · 주거</p>
+    <h1 id="t">청년월세 지원, 받을 수 있을까?</h1>
+    <dl class="facts">
+      <div><dt>한 달에</dt><dd>최대 20만 원</dd></div>
+      <div><dt>기간</dt><dd>최대 24개월</dd></div>
+      <div><dt>모두 받으면</dt><dd>480만 원</dd></div>
+      <div><dt>신청</dt><dd>2027년 상반기 공고 예정</dd></div>
+    </dl>
+    <p class="status"><b>2027년 모집 공고 전입니다.</b> 2026년 12월 2일 국회를 통과한 2027년 예산 기준(소득 기준 완화, 연령 상한 연장)으로 판정합니다. 공고가 나오면 이 페이지의 기준도 바로 바꿉니다.</p>
+  </section>
+
+  <section class="wrap check" aria-label="자격 판정">
+    <form id="f" novalidate>
+      <fieldset class="q">
+        <legend>만 나이가 어떻게 되나요?</legend>
+        <div class="choices">
+          <label><input type="radio" name="age" value="u19"><span>만 18세 이하</span></label>
+          <label><input type="radio" name="age" value="ok"><span>만 19~34세</span></label>
+          <label><input type="radio" name="age" value="35"><span>만 35~39세</span></label>
+          <label><input type="radio" name="age" value="40"><span>만 40세 이상</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" id="q-mil" hidden>
+        <legend>군 복무를 마쳤나요?</legend>
+        <p class="hint">2027년부터 군 복무 기간만큼 나이 상한이 늘어납니다.</p>
+        <div class="choices">
+          <label><input type="radio" name="mil" value="yes"><span>네, 마쳤어요</span></label>
+          <label><input type="radio" name="mil" value="no"><span>아니요</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>지금 어떻게 살고 있나요?</legend>
+        <div class="choices">
+          <label><input type="radio" name="live" value="rent"><span>부모님과 따로, 월세</span></label>
+          <label><input type="radio" name="live" value="parents"><span>부모님과 같이</span></label>
+          <label><input type="radio" name="live" value="jeonse"><span>따로 살지만 전세나 자가</span></label>
+        </div>
+        <p class="hint" style="margin:.6rem 0 0">보증금이 있는 월세도 월세입니다.</p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>아래 중 해당하는 것이 있나요?</legend>
+        <div class="choices">
+          <label><input type="radio" name="ex" value="none"><span>해당 없음</span></label>
+          <label><input type="radio" name="ex" value="own"><span>내 명의 집이 있다</span></label>
+          <label><input type="radio" name="ex" value="public"><span>행복주택 등 공공임대에 산다</span></label>
+          <label><input type="radio" name="ex" value="parent"><span>집주인이 부모님이다</span></label>
+          <label><input type="radio" name="ex" value="other"><span>다른 월세 지원을 받고 있다</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>나와 함께 사는 가족은 몇 명인가요?</legend>
+        <p class="hint">나, 배우자, 자녀를 합친 수입니다. 부모님은 넣지 않습니다.</p>
+        <div class="choices">
+          <label><input type="radio" name="hh" value="1"><span>나 혼자</span></label>
+          <label><input type="radio" name="hh" value="2"><span>2명</span></label>
+          <label><input type="radio" name="hh" value="3"><span>3명</span></label>
+          <label><input type="radio" name="hh" value="4"><span>4명</span></label>
+          <label><input type="radio" name="hh" value="5"><span>5명 이상</span></label>
+        </div>
+      </fieldset>
+
+      <div class="q">
+        <label for="inc">함께 사는 가족의 한 달 소득을 모두 더하면요?</label>
+        <p class="hint">세금 떼기 전 금액, 아르바이트 포함입니다.</p>
+        <div class="money"><input id="inc" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="inc-limit"><span>만 원</span></div>
+        <p class="limit" id="inc-limit">기준은 가족 수를 고르면 보여 드립니다.</p>
+      </div>
+
+      <fieldset class="q">
+        <legend>나와 가족의 재산이 1억 2,200만 원 이하인가요?</legend>
+        <p class="hint">보증금, 예금, 자동차를 포함합니다. 2026년 기준이며 2027년 공고에서 바뀔 수 있습니다.</p>
+        <div class="choices">
+          <label><input type="radio" name="asset" value="yes"><span>네, 이하예요</span></label>
+          <label><input type="radio" name="asset" value="no"><span>넘어요</span></label>
+          <label><input type="radio" name="asset" value="unknown"><span>잘 모르겠어요</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend>아래 중 하나라도 해당하나요?</legend>
+        <p class="hint">만 30세 이상, 결혼했거나 했던 적이 있음, 내 소득이 월 137만 원 이상. 하나도 없으면 부모님 소득과 재산도 함께 봅니다.</p>
+        <div class="choices">
+          <label><input type="radio" name="indep" value="yes"><span>네, 하나 이상 해당</span></label>
+          <label><input type="radio" name="indep" value="no"><span>해당 없음</span></label>
+        </div>
+      </fieldset>
+
+      <div class="q">
+        <label for="rent">한 달 월세는 얼마인가요?</label>
+        <p class="hint">관리비는 빼고 적어 주세요. 월세가 20만 원보다 적으면 낸 만큼만 받습니다.</p>
+        <div class="money"><input id="rent" inputmode="numeric" autocomplete="off" placeholder="0"><span>만 원</span></div>
+      </div>
+    </form>
+
+    <aside class="verdict" id="v" data-state="pending" aria-live="polite">
+      <p class="label">판정 결과</p>
+      <p class="result" id="v-result">질문에 답해 주세요</p>
+      <p class="sum" id="v-sum">답할 때마다 결과가 바로 바뀝니다.</p>
+      <dl class="payout" id="v-pay" hidden>
+        <div><dt>한 달에</dt><dd class="num" id="v-month">20만 원</dd></div>
+        <div><dt>24개월 모두 받으면</dt><dd class="num" id="v-total">480만 원</dd></div>
+      </dl>
+      <ul class="reasons" id="v-why"></ul>
+      <div class="next" id="v-next" hidden>
+        <a class="ts-button" href="https://www.bokjiro.go.kr" rel="noopener" target="_blank"><span>복지로에서 공고 확인하기</span></a>
+        <p>신청은 복지로나 주소지 행정복지센터에서 합니다. 2027년 신청 기간은 공고 후 이곳에도 표시합니다.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap detail" aria-labelledby="d">
+    <h2 id="d">2027년 기준 한눈에 보기</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">나이</th><td>만 19~34세. 군 복무를 했다면 복무 기간만큼 상한 연장(세부 기준은 공고에서 확정)</td></tr>
+        <tr><th scope="row">사는 곳</th><td>부모님과 따로 사는 무주택 월세 거주자</td></tr>
+        <tr><th scope="row">소득 (기준 중위소득 100%)</th><td>1인 273만 6천 원 · 2인 448만 1천 원 · 3인 571만 8천 원 · 4인 692만 9천 원 이하 (월)</td></tr>
+        <tr><th scope="row">소득 계산</th><td>2026년에는 근로·사업소득의 70%만 반영했지만, 2027년부터는 실제 소득 그대로 반영</td></tr>
+        <tr><th scope="row">재산</th><td>청년 가구 1억 2,200만 원 이하 (2026년 기준)</td></tr>
+        <tr><th scope="row">부모님 가구</th><td>만 30세 미만 미혼 등은 부모님 포함 소득·재산도 심사. 2026년에는 중위소득 100% · 재산 4억 7천만 원 이하</td></tr>
+        <tr><th scope="row">받는 돈</th><td>실제 월세 범위에서 월 최대 20만 원, 최대 24개월. 생애 한 번</td></tr>
+        <tr><th scope="row">제외</th><td>주택 소유, 공공임대 거주, 부모님 소유 집 임차, 다른 월세 지원 중복</td></tr>
+      </tbody>
+    </table>
+    <div></div>
+    <div>
+      <h2 style="font-size:1.25rem;margin:0 0 .75rem">출처 · 기준일 2026년 12월 29일</h2>
+      <ol class="sources">
+        <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971987" rel="noopener" target="_blank">정책브리핑, 2027년 국토교통부 예산: 청년월세 지원 확대</a></li>
+        <li><a href="https://www.mohw.go.kr/menu.es?mid=a10708010900" rel="noopener" target="_blank">보건복지부, 연도별 기준 중위소득</a></li>
+        <li><a href="https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html" rel="noopener" target="_blank">복지로, 2026년 청년월세 지원 신청 안내</a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>K머니24는 정부 공식 사이트가 아닙니다. 판정 결과는 참고용이며, 최종 선정은 담당 기관의 심사로 결정됩니다.</p>
+  <p>입력한 내용은 이 기기에서만 계산하며 어디에도 저장하거나 보내지 않습니다.</p>
+</footer>
+
+<a class="peek" id="peek" href="#v" data-state="pending" hidden>
+  <span id="peek-text">질문에 답해 주세요</span>
+  <span class="peek-go">결과 보기</span>
+</a>
+
+<script src="judge.js"></script>
+</body>
+</html>

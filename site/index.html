@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K머니24 · 내가 받을 수 있는 정부지원금, 금액부터 확인</title>
+<meta name="description" content="나이와 상황만 누르면 받을 수 있는 정부지원금을 금액이 큰 순서로 보여 드립니다. 부모급여, 청년월세, 근로장려금, 구직촉진수당, 기초연금까지 공식 신청 사이트로 바로 연결합니다.">
+<link rel="preload" href="fonts/pretendardvariable-dynamic-subset.css" as="style">
+<link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kmoney24.com/">
+<link rel="stylesheet" href="button.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="finder.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./" rel="home">K머니<span>24</span></a>
+  <nav aria-label="주 메뉴">
+    <a href="#all">전체 지원금</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="pick" aria-labelledby="t">
+    <h1 id="t"><span>내가 받을 수 있는</span> <span>정부지원금</span></h1>
+
+    <div class="ask">
+      <p class="ask-q" id="q-age">나이</p>
+      <div class="chips" role="radiogroup" aria-labelledby="q-age" data-group="age">
+        <button type="button" role="radio" aria-checked="false" data-v="young">만 19~34세</button>
+        <button type="button" role="radio" aria-checked="false" data-v="mid">만 35~64세</button>
+        <button type="button" role="radio" aria-checked="false" data-v="senior">만 65세 이상</button>
+      </div>
+
+      <p class="ask-q" id="q-sit">해당하는 것 모두</p>
+      <div class="chips" role="group" aria-labelledby="q-sit" data-group="sit">
+        <button type="button" aria-pressed="false" data-v="rent">월세로 산다</button>
+        <button type="button" aria-pressed="false" data-v="baby">0~1세 아이가 있다</button>
+        <button type="button" aria-pressed="false" data-v="kid">2~9세 아이가 있다</button>
+        <button type="button" aria-pressed="false" data-v="due">출산 예정</button>
+        <button type="button" aria-pressed="false" data-v="leave">육아휴직 예정</button>
+        <button type="button" aria-pressed="false" data-v="job">일자리를 찾는 중</button>
+        <button type="button" aria-pressed="false" data-v="low">일하지만 소득이 적다</button>
+        <button type="button" aria-pressed="false" data-v="bus">대중교통을 자주 탄다</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="out" aria-live="polite" aria-labelledby="sum-label">
+    <div class="sum">
+      <p class="sum-label" id="sum-label">받을 수 있는 지원금</p>
+      <p class="sum-big" id="sum-big">나이나 상황을 눌러 보세요</p>
+      <p class="sum-note" id="sum-note">누르는 즉시 받을 수 있는 지원금과 금액이 이곳에 나옵니다.</p>
+    </div>
+    <ol class="cards" id="cards"></ol>
+
+    <div class="extra" id="extra" hidden>
+      <h2 id="extra-t">그 밖에 받을 수 있는 지원</h2>
+      <p class="extra-note">정부24 공공서비스 정보에서 고른 조건에 맞는 것을 모았습니다. 금액은 안내문에서 뽑아낸 값이라 실제와 다를 수 있으니 상세 안내에서 확인하세요. <span id="extra-at"></span></p>
+      <ol class="rows" id="extra-list"></ol>
+      <button type="button" class="more-btn" id="extra-more" hidden>더 보기</button>
+    </div>
+  </section>
+
+  <section class="all" id="all" aria-labelledby="all-t">
+    <h2 id="all-t">전체 지원금</h2>
+    <ol class="cards compact" id="all-cards"></ol>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>K머니24는 정부 공식 사이트가 아닙니다. 금액은 공고 기준 최대치이며, 실제 지급액과 선정 여부는 담당 기관의 심사로 정해집니다.</p>
+  <p>기준일 2026년 12월 29일. 누른 내용은 이 기기에서만 계산하며 어디에도 보내지 않습니다.</p>
+</footer>
+
+<a class="peek" id="peek" href="#sum-label" data-state="yes" hidden><span id="peek-text"></span><span class="peek-go">보기</span></a>
+
+<script src="data.js"></script>
+<script src="finder.js"></script>
+</body>
+</html>

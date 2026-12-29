@@ -1,0 +1,144 @@
+/* 간단 추천형: 누르면 금액순 목록 */
+
+.pick {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 2rem var(--space);
+  padding-block: clamp(2rem, 6vw, 5rem) clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+.pick h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.4vw, 4.25rem);
+  font-weight: 820;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.ask { display: grid; gap: .7rem; }
+.ask-q { margin: 0; font-size: .9375rem; font-weight: 650; color: var(--ink-3); }
+.ask-q + .chips { margin-bottom: 1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips button {
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  min-height: 48px;
+  padding: .65rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.chips button:is([aria-pressed="true"], [aria-checked="true"]) {
+  background: var(--mark);
+  border-color: var(--mark);
+  color: #fff;
+}
+.chips button:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) {
+  .chips button:not([aria-pressed="true"], [aria-checked="true"]):hover { border-color: var(--ink); }
+}
+
+/* 합계 */
+.out { border-top: 1px solid var(--line-strong); padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem); }
+.sum { margin-bottom: 1.75rem; }
+.sum-label { margin: 0; font-weight: 650; color: var(--ink-3); }
+.sum-big {
+  margin: .25rem 0 .5rem;
+  font-size: clamp(2rem, 6vw, 4.25rem);
+  font-weight: 820;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.sum-big .won { color: var(--mark); }
+.pick h1 span { white-space: nowrap; display: inline-block; }
+.sum-note { margin: 0; color: var(--ink-2); max-width: 62ch; }
+
+/* 카드 목록 */
+.cards { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 2rem;
+  align-items: center;
+  padding: 1.5rem .25rem;
+  border-bottom: 1px solid var(--line);
+}
+.card p { margin: 0; }
+.card-name { font-size: 1.0625rem; font-weight: 700; color: var(--ink-2); display: flex; align-items: center; gap: .55rem; }
+.rank {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--mark-tint);
+  color: var(--mark);
+  font-size: .875rem;
+  font-weight: 750;
+}
+.card-big {
+  margin-top: .15rem !important;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 820;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.card-detail { margin-top: .35rem !important; color: var(--ink-2); }
+.card-detail b { color: var(--ink); font-weight: 700; }
+.card-detail small { margin-left: .3rem; color: var(--ink-3); font-size: .875rem; }
+.card-who { margin-top: .5rem !important; font-size: .9375rem; color: var(--ink-3); }
+.card-note { margin-top: .2rem !important; font-size: .875rem; color: var(--ink-3); }
+.card-go { display: grid; gap: .6rem; justify-items: end; }
+.card-go .ts-button { white-space: nowrap; }
+.card-go .ts-button span { display: inline-flex; align-items: center; gap: .4rem; }
+.card-go .more { font-size: .9375rem; color: var(--mark); font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .out .card { animation: rise 260ms var(--ease-out) both; }
+  .out .card:nth-child(2) { animation-delay: 30ms; }
+  .out .card:nth-child(3) { animation-delay: 60ms; }
+  .out .card:nth-child(n+4) { animation-delay: 90ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+}
+
+.all { border-top: 1px solid var(--line-strong); padding-block: clamp(2rem, 5vw, 4rem); }
+.all h2 { margin: 0 0 1.25rem; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 780; letter-spacing: -0.02em; }
+.compact .card { padding-block: 1.15rem; }
+.compact .card-big { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+.compact .card-note, .compact .card-who { display: none; }
+
+@media (max-width: 860px) {
+  .pick { grid-template-columns: 1fr; }
+  .chips button { font-size: 1rem; min-height: 44px; padding: .55rem .95rem; }
+  .card { grid-template-columns: 1fr; }
+  .card-go { justify-items: stretch; }
+  .card-go .ts-button { width: 100%; }
+  .card-go .more { text-align: center; }
+}
+
+.sum-big.is-empty { font-size: clamp(1.35rem, 2.4vw, 1.75rem); color: var(--ink-3); font-weight: 700; letter-spacing: -0.015em; }
+.cards:empty { border-top: 0; }
+
+/* 정부24 공공서비스: 조용한 목록 */
+.extra { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.extra h2 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 780; letter-spacing: -0.02em; }
+.extra-note { margin: .5rem 0 1.25rem; color: var(--ink-3); font-size: .9375rem; max-width: 70ch; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.row-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 2rem; padding: 1rem .25rem; border-bottom: 1px solid var(--line); }
+.row-item p { margin: 0; }
+.row-name { font-weight: 700; font-size: 1.0625rem; }
+.row-what { color: var(--ink-2); font-size: .9375rem; margin-top: .15rem !important; }
+.row-org { color: var(--ink-3); font-size: .875rem; margin-top: .25rem !important; }
+.row-side { text-align: right; display: grid; gap: .35rem; align-content: start; justify-items: end; }
+.row-amt { font-weight: 750; font-size: 1.0625rem; color: var(--mark); white-space: nowrap; }
+.row-side a { display: inline-flex; align-items: center; gap: .3rem; font-size: .9375rem; font-weight: 600; color: var(--ink-2); }
+.more-btn { margin-top: 1.25rem; font: inherit; font-weight: 650; padding: .75rem 1.5rem; min-height: 44px; border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+@media (max-width: 860px) {
+  .row-item { grid-template-columns: 1fr; }
+  .row-side { text-align: left; justify-items: start; }
+}
+.row-amt.none { color: var(--ink-3); font-weight: 600; font-size: .9375rem; }
