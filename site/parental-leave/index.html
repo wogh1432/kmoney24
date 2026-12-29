@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 육아휴직 급여 계산기, 나는 얼마 받을까? · K머니24</title>
+<meta name="description" content="통상임금만 넣으면 육아휴직 급여가 월별로 나옵니다. 1~3개월 최대 250만 원, 4~6개월 200만 원, 7개월부터 160만 원. 6+6 부모육아휴직제와 한부모 특례까지 계산합니다.">
+<link rel="stylesheet" href="../fonts/pretendardvariable-dynamic-subset.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K머니24">
+<meta property="og:title" content="2027 육아휴직 급여 계산기, 나는 얼마 받을까?">
+<meta property="og:description" content="통상임금만 넣으면 육아휴직 급여가 월별로 나옵니다. 1~3개월 최대 250만 원, 4~6개월 200만 원, 7개월부터 160만 원. 6+6 부모육아휴직제와 한부모 특례까지 계산합니다.">
+<meta property="og:url" content="https://kmoney24.com/parental-leave/">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://kmoney24.com/parental-leave/">
+<link rel="stylesheet" href="../button.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="leave.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="../" rel="home">K머니<span>24</span></a>
+  <nav aria-label="주 메뉴">
+    <a href="../#all">전체 지원금</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap check-head" aria-labelledby="t">
+    <p class="crumb"><a href="../">지원금</a> · 육아</p>
+    <h1 id="t">육아휴직 급여, 나는 얼마 받을까?</h1>
+    <dl class="facts">
+      <div><dt>1~3개월</dt><dd>월 최대 250만 원</dd></div>
+      <div><dt>4~6개월</dt><dd>월 최대 200만 원</dd></div>
+      <div><dt>7개월부터</dt><dd>월 최대 160만 원</dd></div>
+    </dl>
+    <p class="status"><b>2027년에 시작해도 같은 기준입니다.</b> 2026년 12월 29일까지 상한을 바꾼다는 발표는 없습니다. 바뀌면 이 페이지도 고칩니다.</p>
+  </section>
+
+  <section class="wrap check" aria-label="급여 계산">
+    <form id="f" novalidate>
+      <div class="q">
+        <label for="wage">한 달 통상임금은 얼마인가요?</label>
+        <p class="hint">세금 떼기 전 기본급에 매달 고정으로 받는 수당을 더한 금액입니다. 야근수당은 빼 주세요.</p>
+        <div class="money"><input id="wage" inputmode="numeric" autocomplete="off" placeholder="0"><span>만 원</span></div>
+      </div>
+
+      <fieldset class="q">
+        <legend>누가 육아휴직을 쓰나요?</legend>
+        <div class="choices">
+          <label><input type="radio" name="how" value="solo" checked><span>나만</span></label>
+          <label><input type="radio" name="how" value="both"><span>부부 모두</span></label>
+          <label><input type="radio" name="how" value="single"><span>한부모</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" id="q-baby" hidden>
+        <legend>두 사람 모두 아이가 18개월이 되기 전에 쓰나요?</legend>
+        <p class="hint">동시에 써도, 번갈아 써도 됩니다. 18개월 안이면 첫 6개월 상한이 올라갑니다(6+6 부모육아휴직제).</p>
+        <div class="choices">
+          <label><input type="radio" name="baby" value="yes" checked><span>네</span></label>
+          <label><input type="radio" name="baby" value="no"><span>아니요</span></label>
+        </div>
+      </fieldset>
+
+      <div class="q">
+        <label for="mon">나는 몇 개월 쓰나요? <output class="num" id="mon-o" for="mon">12개월</output></label>
+        <input class="range" type="range" id="mon" min="1" max="18" value="12">
+      </div>
+
+      <div class="q" id="q-sp" hidden>
+        <label for="sp">배우자는 몇 개월 쓰나요? <output class="num" id="sp-o" for="sp">6개월</output></label>
+        <p class="hint">6+6 상한은 두 사람이 함께 채운 개월 수만큼만 적용됩니다.</p>
+        <input class="range" type="range" id="sp" min="1" max="18" value="6">
+      </div>
+    </form>
+
+    <aside class="verdict" id="v" data-state="pending" aria-live="polite">
+      <p class="label" id="v-label">모두 받으면</p>
+      <p class="result num" id="v-result">통상임금을 넣어 주세요</p>
+      <p class="sum" id="v-sum">넣자마자 월별 금액이 나옵니다.</p>
+      <div class="bars" id="v-bars" aria-hidden="true" hidden></div>
+      <dl class="steps" id="v-steps" hidden></dl>
+      <ul class="reasons" id="v-why"></ul>
+      <div class="next" id="v-next" hidden>
+        <a class="ts-button" href="https://www.work24.go.kr" rel="noopener" target="_blank"><span>고용24에서 신청하기</span></a>
+        <p>휴직을 시작하고 1개월 뒤부터, 끝난 뒤 12개월 안에 신청합니다.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap detail" aria-labelledby="d1">
+    <h2 id="d1">통상임금별 합계</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="통상임금별 합계 표">
+    <table class="grid">
+      <thead><tr><th scope="col">통상임금</th><th scope="col">6개월</th><th scope="col">12개월</th><th scope="col">6+6, 12개월</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">150만 원</th><td>900만 원</td><td>1,620만 원</td><td>1,620만 원</td></tr>
+        <tr><th scope="row">200만 원</th><td>1,200만 원</td><td>2,160만 원</td><td>2,160만 원</td></tr>
+        <tr><th scope="row">250만 원</th><td>1,350만 원</td><td>2,310만 원</td><td>2,460만 원</td></tr>
+        <tr><th scope="row">300만 원</th><td>1,350만 원</td><td>2,310만 원</td><td>2,660만 원</td></tr>
+        <tr><th scope="row">400만 원</th><td>1,350만 원</td><td>2,310만 원</td><td>2,910만 원</td></tr>
+        <tr><th scope="row">500만 원</th><td>1,350만 원</td><td>2,310만 원</td><td>2,960만 원</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div></div>
+    <p class="after">한 사람이 받는 금액입니다. 6+6은 배우자도 6개월 이상 쓸 때입니다.</p>
+  </section>
+
+  <section class="wrap detail" aria-labelledby="d">
+    <h2 id="d">받는 조건</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">아이 나이</th><td>만 8세 이하 또는 초등학교 2학년 이하. 임신 중에도 가능</td></tr>
+        <tr><th scope="row">고용보험</th><td>휴직 시작 전 가입 기간(피보험 단위기간) 합계 180일 이상</td></tr>
+        <tr><th scope="row">휴직 기간</th><td>30일 이상. 1~2주 단기 육아휴직은 7일 이상</td></tr>
+        <tr><th scope="row">최대 기간</th><td>1년. 부모가 각각 3개월 이상 쓰거나, 한부모이거나, 중증 장애아의 부모면 1년 6개월</td></tr>
+        <tr><th scope="row">가장 적게 받아도</th><td>월 70만 원</td></tr>
+        <tr><th scope="row">6+6 상한</th><td>1개월째부터 250만 · 250만 · 300만 · 350만 · 400만 · 450만 원</td></tr>
+        <tr><th scope="row">한부모 상한</th><td>1~3개월 월 300만 원, 이후는 같음</td></tr>
+        <tr><th scope="row">나눠 쓰기</th><td>3번 나눠 모두 4번에 걸쳐 사용 가능</td></tr>
+      </tbody>
+    </table>
+    <div></div>
+    <div>
+      <h2 style="font-size:1.25rem;margin:0 0 .75rem">출처 · 기준일 2026년 12월 29일</h2>
+      <ol class="sources">
+        <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1380/2-1-2-15/parsed/content.view.html" rel="noopener" target="_blank">찾기쉬운 생활법령정보, 육아휴직 급여</a></li>
+        <li><a href="https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1307362_1118.html" rel="noopener" target="_blank">복지로, 육아휴직 제도 안내</a></li>
+        <li><a href="https://www.nodong.kr/403840" rel="noopener" target="_blank">노동OK, 육아휴직 신청 자격과 기간</a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>K머니24는 정부 공식 사이트가 아닙니다. 계산 결과는 참고용이며, 실제 금액은 고용센터 심사로 결정됩니다.</p>
+  <p>입력한 내용은 이 기기에서만 계산하며 어디에도 저장하거나 보내지 않습니다.</p>
+</footer>
+
+<a class="peek" id="peek" href="#v" data-state="pending" hidden>
+  <span id="peek-text">통상임금을 넣어 주세요</span>
+  <span class="peek-go">결과 보기</span>
+</a>
+
+<script src="calc.js"></script>
+</body>
+</html>
