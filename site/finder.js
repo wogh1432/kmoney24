@@ -54,7 +54,7 @@
     $('sum-note').textContent = !touched
       ? '누르는 즉시 받을 수 있는 지원금과 금액이 이곳에 나옵니다.'
       : picked.length
-        ? '각 지원금을 최대로 받을 때의 합입니다. 매달 받는 것은 지급 기간, 기초연금·아동수당은 1년 기준입니다.'
+        ? '각 지원금을 최대로 받을 때의 합입니다. 매달 받는 것은 지급 기간, 기초연금·아동수당·아동기본수당은 1년 기준입니다.'
         : '고른 조건에 맞는 지원금이 아직 없습니다. 상황을 더 눌러 보세요.';
     $('cards').innerHTML = picked.map((b, i) => card(b, i + 1)).join('');
     document.body.classList.toggle('has-result', picked.length > 0);

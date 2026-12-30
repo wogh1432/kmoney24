@@ -520,3 +520,30 @@ a:hover { text-decoration-thickness: 2px; }
   .peek[data-state="no"] { background: var(--no); }
   body:has(.peek:not([hidden])) .foot { padding-bottom: 6rem; }
 }
+
+/* ---------- 지원금 설명 페이지 ---------- */
+.detail > * { min-width: 0; }
+.g-cta { margin: 1.5rem 0 0; }
+.g-prose { display: grid; gap: .85rem; max-width: 62ch; color: var(--ink-2); }
+.g-prose p { margin: 0; }
+.g-prose + .g-scroll, .g-prose + table, .g-prose + .g-list { margin-top: 1.25rem; }
+.g-scroll { overflow-x: auto; }
+.detail .g-table th, .detail .g-table td { width: auto; font-variant-numeric: tabular-nums; }
+.g-table thead th { font-size: .875rem; color: var(--ink-3); vertical-align: bottom; }
+.g-note { margin: 1rem 0 0; max-width: 66ch; color: var(--ink-3); font-size: .9375rem; }
+.g-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 1.35rem; }
+.g-steps li { counter-increment: s; display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); column-gap: .75rem; }
+.g-steps li::before { content: counter(s); grid-row: 1 / span 2; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 50%; background: var(--mark-tint); color: var(--mark); font-size: .9375rem; font-weight: 750; }
+.g-steps b { font-weight: 700; }
+.g-steps span { color: var(--ink-2); max-width: 58ch; }
+.g-faq { display: grid; gap: 1.5rem; }
+.g-faq h3 { margin: 0 0 .3rem; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
+.g-faq p { margin: 0; color: var(--ink-2); max-width: 62ch; }
+.g-list { margin: 0; padding-left: 1.15rem; display: grid; gap: .6rem; color: var(--ink-2); max-width: 64ch; }
+.g-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.g-links li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1.5rem; padding: .95rem .25rem; border-bottom: 1px solid var(--line); }
+.g-links a { font-weight: 700; font-size: 1.0625rem; }
+.g-links span { color: var(--ink-3); font-size: .9375rem; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; }
+.foot-nav a { display: inline-block; padding-block: .4rem; color: var(--ink-2); font-weight: 600; }
+@media (max-width: 420px) { .g-table th, .g-table td { font-size: .9rem; } .detail .g-table :is(th, td) { padding-inline: .15rem; } }
