@@ -491,7 +491,6 @@ a:hover { text-decoration-thickness: 2px; }
   .top nav { gap: 1rem; font-size: .9375rem; }
 }
 @media (max-width: 420px) {
-  .top nav a:first-child { display: none; }
   .list .name { font-size: 1.0625rem; }
 }
 
@@ -547,3 +546,10 @@ a:hover { text-decoration-thickness: 2px; }
 .foot-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; }
 .foot-nav a { display: inline-block; padding-block: .4rem; color: var(--ink-2); font-weight: 600; }
 @media (max-width: 420px) { .g-table th, .g-table td { font-size: .9rem; } .detail .g-table :is(th, td) { padding-inline: .15rem; } }
+
+/* 메뉴 4개: 좁은 화면에서는 로고 아래 한 줄 */
+.top nav a { white-space: nowrap; padding-block: .35rem; }
+@media (max-width: 560px) {
+  .top { flex-wrap: wrap; gap: .35rem 1rem; padding-block: 1rem .75rem; }
+  .top nav { flex-basis: 100%; justify-content: space-between; gap: .5rem; }
+}

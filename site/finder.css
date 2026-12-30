@@ -142,3 +142,8 @@
   .row-side { text-align: left; justify-items: start; }
 }
 .row-amt.none { color: var(--ink-3); font-weight: 600; font-size: .9375rem; }
+
+/* 분류별 전체 목록 */
+.grp { scroll-margin-top: 1rem; }
+.grp + .grp { margin-top: clamp(2rem, 4vw, 3rem); }
+.grp h3 { margin: 0 0 .75rem; font-size: 1.1875rem; font-weight: 750; letter-spacing: -0.01em; color: var(--mark); }

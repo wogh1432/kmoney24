@@ -159,6 +159,9 @@
   const baseRender = render;
   render = () => { baseRender(); shown = 20; renderExtra(); };
 
-  $('all-cards').innerHTML = [...data].sort(byAmount).map(b => card(b, 0)).join('');
+  // 전체 목록은 index.html에도 같은 내용이 들어 있음. data.js를 고치면 여기서 새로 그린다
+  for (const ol of document.querySelectorAll('[data-cat]')) {
+    ol.innerHTML = data.filter(b => b.cat === ol.dataset.cat).sort(byAmount).map(b => card(b, 0)).join('');
+  }
   render();
 }

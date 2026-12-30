@@ -3,7 +3,7 @@
 // 출처는 각 항목 src. 2027년 개편 예정 항목은 note에 상태를 적음.
 window.BENEFITS = [
   {
-    id: 'parent',
+    id: 'parent', cat: 'family',
     name: '부모급여',
     big: '월 100만 원',
     detail: '0세 월 100만 원, 1세 월 50만 원',
@@ -16,7 +16,7 @@ window.BENEFITS = [
     when: s => s.has('baby'),
   },
   {
-    id: 'leave',
+    id: 'leave', cat: 'family',
     name: '육아휴직 급여',
     big: '월 최대 250만 원',
     detail: '1~3개월 250만 원, 4~6개월 200만 원, 7개월부터 160만 원 상한',
@@ -29,7 +29,7 @@ window.BENEFITS = [
     when: s => s.has('leave'),
   },
   {
-    id: 'rent',
+    id: 'rent', cat: 'life',
     name: '청년월세 지원',
     big: '월 20만 원',
     detail: '실제 월세 범위에서 월 최대 20만 원, 최대 24개월 (수급·차상위 청년은 48개월)',
@@ -42,7 +42,7 @@ window.BENEFITS = [
     when: (s, age) => age === 'young' && s.has('rent'),
   },
   {
-    id: 'basic',
+    id: 'basic', cat: 'life',
     name: '기초연금',
     big: '월 34만 9,700원',
     detail: '단독 가구 기준연금액, 매달 지급',
@@ -55,7 +55,7 @@ window.BENEFITS = [
     when: (s, age) => age === 'senior',
   },
   {
-    id: 'job',
+    id: 'job', cat: 'work',
     name: '구직촉진수당',
     big: '월 65만 원',
     detail: '국민취업지원제도 1유형, 최대 6개월. 부양가족이 있으면 1명당 월 10만 원 추가',
@@ -68,7 +68,7 @@ window.BENEFITS = [
     when: s => s.has('job'),
   },
   {
-    id: 'ui',
+    id: 'ui', cat: 'work',
     name: '실업급여 (구직급여)',
     big: '하루 6만 8,480원부터',
     detail: '하루 최대 7만 568원, 고용보험 기간과 나이에 따라 120일~270일',
@@ -81,7 +81,7 @@ window.BENEFITS = [
     when: s => s.has('job'),
   },
   {
-    id: 'eitc',
+    id: 'eitc', cat: 'work',
     name: '근로장려금',
     big: '최대 330만 원',
     detail: '단독 165만 원, 홑벌이 285만 원, 맞벌이 330만 원',
@@ -94,7 +94,7 @@ window.BENEFITS = [
     when: s => s.has('low'),
   },
   {
-    id: 'first',
+    id: 'first', cat: 'family',
     name: '첫만남이용권',
     big: '300만 원',
     detail: '첫째 200만 원, 둘째부터 300만 원, 국민행복카드 포인트',
@@ -107,7 +107,7 @@ window.BENEFITS = [
     when: s => s.has('baby'),
   },
   {
-    id: 'child',
+    id: 'child', cat: 'family',
     name: '아동수당',
     big: '월 10만 원',
     detail: '비수도권·인구감소지역은 월 5천 원~2만 원 추가',
@@ -120,7 +120,7 @@ window.BENEFITS = [
     when: s => s.has('baby') || s.has('kid'),
   },
   {
-    id: 'ctc',
+    id: 'ctc', cat: 'family',
     name: '자녀장려금',
     big: '자녀 1명당 100만 원',
     detail: '18세 미만 자녀 1명당 최대 100만 원',
@@ -133,7 +133,7 @@ window.BENEFITS = [
     when: s => s.has('low') && (s.has('baby') || s.has('kid')),
   },
   {
-    id: 'pregnancy',
+    id: 'pregnancy', cat: 'family',
     name: '임신·출산 진료비',
     big: '100만 원',
     detail: '국민행복카드 바우처, 쌍둥이 이상은 태아 1명당 100만 원',
@@ -146,7 +146,7 @@ window.BENEFITS = [
     when: s => s.has('due'),
   },
   {
-    id: 'kpass',
+    id: 'kpass', cat: 'life',
     name: '모두의카드 (K-패스)',
     big: '쓴 교통비의 20~53%',
     detail: '월 15회 이상 타면 환급, 기준금액을 넘는 교통비는 전액 환급',
@@ -159,7 +159,7 @@ window.BENEFITS = [
     when: s => s.has('bus'),
   },
   {
-    id: 'welcome',
+    id: 'welcome', cat: 'family',
     name: '아이맞이지원금',
     big: '첫째 1,000만 원',
     detail: '둘째 1,200만 원, 셋째부터 1,500만 원, 우대지역은 500만 원 추가',
@@ -172,7 +172,7 @@ window.BENEFITS = [
     when: s => s.has('due'),
   },
   {
-    id: 'childbase',
+    id: 'childbase', cat: 'family',
     name: '아동기본수당',
     big: '월 20만 원',
     detail: '우대지역 월 30만 원, 0~1세를 집에서 돌보면 월 30만 원 추가',
@@ -185,7 +185,7 @@ window.BENEFITS = [
     when: s => s.has('due'),
   },
   {
-    id: 'card',
+    id: 'card', cat: 'work',
     name: '국민내일배움카드',
     big: '훈련비 300만 원',
     detail: '5년 동안 쓰는 훈련비 한도, 조건에 맞으면 500만 원까지',
